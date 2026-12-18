@@ -1,10 +1,1 @@
-{
-  "name": "RUDY AI CONTENT STUDIO",
-  "short_name": "RUDY STUDIO",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#11131a",
-  "theme_color": "#171923",
-  "description": "Studio produksi konten AI Rudy",
-  "icons": []
-}
+{"name":"RUDY AI CONTENT STUDIO","short_name":"RUDY STUDIO","start_url":"./","scope":"./","display":"standalone","background_color":"#11131a","theme_color":"#171923","description":"Studio produksi konten AI Rudy"}
