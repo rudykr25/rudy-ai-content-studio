@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171923">
+<meta name="description" content="RUDY AI CONTENT STUDIO - ruang produksi konten AI.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>RUDY AI CONTENT STUDIO</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">R</div>
+  <div><strong>RUDY AI CONTENT STUDIO</strong><small>AI Content Production Workspace</small></div>
+  <span class="status">V1.0</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">SELAMAT DATANG</p>
+    <h1>Kreativitas<br>Tanpa Batas.</h1>
+    <p>Satu studio untuk enam kategori konten AI.</p>
+    <button class="primary" data-go="create">＋ MULAI BUAT KONTEN</button>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><h2>Enam Kategori Resmi</h2><span>01 / 06</span></div>
+    <div class="category-grid" id="categories"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><h2>Menu Studio</h2><span>NAVIGASI</span></div>
+    <div class="menu-grid" id="menu"></div>
+  </section>
+  <p class="notice">Versi awal: kerangka tampilan dan navigasi. Fitur AI, unggah, database, dan ekspor akan dihubungkan pada tahap berikutnya.</p>
+</main>
+<nav class="bottom-nav">
+  <button class="active" data-go="home">⌂<small>Beranda</small></button>
+  <button data-go="create">✦<small>Buat</small></button>
+  <button data-go="archive">▣<small>Arsip</small></button>
+  <button data-go="settings">⚙<small>Setelan</small></button>
+</nav>
+<div class="modal" id="screen" hidden>
+  <div class="modal-card">
+    <button class="close" id="close">✕</button>
+    <p class="eyebrow">RUDY AI CONTENT STUDIO</p>
+    <h2 id="screen-title">Buat Konten</h2>
+    <div id="screen-body"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
