@@ -1,37 +1,16 @@
-(() => {
-'use strict';
 const cats=[["🎬","Drama AI"],["🌍","Fakta Dunia"],["🧩","Petualangan Teka-Teki"],["📖","Cerita Nusantara"],["🌱","Motivasi"],["🛍️","Promosi Affiliate"]];
-const pages=[["create","✦","Buat Konten"],["affiliate","＋","Input Produk Affiliate"],["verify","⌕","Verifikasi Produk"],["concept","▣","Konsep Promosi"],["result","▤","Paket Produksi"],["approval","✓","Persetujuan Hasil"],["archive","▦","Arsip Konten"],["repair","⚒","Prompt Repair"],["downloads","⇩","Unduhan & Ekspor"],["settings","⚙","Pengaturan Studio"]];
-const $=s=>document.querySelector(s), modal=$('#screen'), title=$('#screen-title'), body=$('#screen-body');
-let chosen='Drama AI';
-function closeModal(){modal.hidden=true;modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
-function openPage(id,cat){
- if(cat) chosen=cat;
- const page=pages.find(x=>x[0]===id); title.textContent=page?page[2]:'Buat Konten';
- const forms={
- create:`<p class="muted">Pilih kategori. Kosongkan judul agar ide baru dapat disiapkan pada tahap integrasi AI.</p><label for="cat">Kategori</label><select id="cat">${cats.map(x=>`<option ${x[1]===chosen?'selected':''}>${x[1]}</option>`).join('')}</select><label for="content-title">Judul konten (opsional)</label><input id="content-title" placeholder="Tulis judul atau biarkan kosong"><p class="muted">Ketentuan: hook pada detik 1–3 dan prompt maksimal 900 karakter per adegan.</p><button class="action" type="button" id="generate">GENERATE</button>`,
- affiliate:`<p class="muted">Halaman rancangan input produk. Unggah dan pembacaan foto belum aktif.</p><p class="pill">Presenter AI generik</p><p class="pill">Bukan Rudy</p><p class="pill">Tanpa wajah asli pengguna</p>`,
- verify:`<p class="muted">Periksa nama, merek, harga, ukuran, isi, dan informasi kemasan.</p><label>Catatan koreksi</label><textarea placeholder="Tulis koreksi di sini"></textarea>`,
- concept:`<label>Gaya promosi</label><select><option>Presenter AI generik</option><option>Demo produk</option><option>Iklan sinematik</option><option>Tanpa presenter</option></select><label>Durasi</label><select><option>15 detik</option><option>30 detik</option><option>60 detik</option></select>`,
- result:`<p class="muted">Paket produksi dirancang berisi gambar, prompt per adegan, dialog/narasi, caption, hashtag, dan CTA.</p><p class="pill">ADEGAN 1 — HOOK 1–3 DETIK</p><p class="pill">Prompt maksimal 900 karakter</p>`,
- approval:`<p class="muted">Periksa konsistensi karakter, hook, prompt, gambar, dialog, caption, dan hashtag sebelum persetujuan.</p>`,
- archive:`<p class="muted">Arsip belum tersambung ke penyimpanan.</p><input placeholder="Cari judul atau produk">`,
- repair:`<p class="muted">Kirim screenshot error YouTube Create atau tempel prompt yang bermasalah.</p><label>Prompt bermasalah</label><textarea placeholder="Tempel prompt di sini"></textarea>`,
- downloads:`<p class="muted">Unduhan satu per satu dan ekspor ZIP belum aktif.</p>`,
- settings:`${['Bahasa: Indonesia','Zona waktu: WITA (UTC+8)','Format video: 9:16','Visual: rajutan realistis sinematik','Prompt: maksimal 900 karakter per adegan','Hook: wajib detik 1–3','Caption: ringkas, sekitar lima hashtag'].map(x=>`<p>✓ ${x}</p>`).join('')}`
- };
- body.innerHTML=forms[id]||'<p class="muted">Halaman rancangan.</p>';
- modal.hidden=false; modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
-}
-cats.forEach(([ico,name])=>{const b=document.createElement('button');b.type='button';b.className='category';b.innerHTML=`<span class="ico">${ico}</span><b>${name}</b><small>Pilih kategori</small>`;b.addEventListener('click',()=>openPage(name==='Promosi Affiliate'?'affiliate':'create',name));$('#categories').append(b);});
-pages.forEach(([id,ico,name])=>{const b=document.createElement('button');b.type='button';b.className='menu-item';b.innerHTML=`<span>${ico}</span><small>${name}</small>`;b.addEventListener('click',()=>openPage(id));$('#menu').append(b);});
-document.addEventListener('click',e=>{
- if(e.target.closest('#close')){e.preventDefault();closeModal();return;}
- const opener=e.target.closest('[data-open]');if(opener){openPage(opener.dataset.open);return;}
- if(e.target.closest('[data-home]')){closeModal();return;}
- if(e.target===modal) closeModal();
- if(e.target.closest('#generate')) alert('Ini masih kerangka tampilan. Fitur AI belum dihubungkan.');
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-})();
+const $=id=>document.getElementById(id), storeKey="rudyStudioArchiveV1";
+let selectedCategory="Drama AI";
+function read(){try{return JSON.parse(localStorage.getItem(storeKey)||"[]")}catch(e){return []}}
+function write(items){localStorage.setItem(storeKey,JSON.stringify(items))}
+function showModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.remove("hidden")}
+function closeModal(){$("modal").classList.add("hidden")}
+function page(name){$("homePage").classList.toggle("hidden",name!=="home");$("archivePage").classList.toggle("hidden",name!=="archive");$("simplePage").classList.toggle("hidden",!["affiliate","verify","promo","package","approval","repair","export","settings"].includes(name));if(name==="archive")renderArchive();if(name==="settings"){ $("simpleTitle").textContent="Pengaturan Studio";$("simpleText").textContent="Bahasa Indonesia • WITA (UTC+8) • Video 9:16 • Visual rajutan realistis sinematik • Prompt maksimal 900 karakter per adegan • Hook wajib detik 1–3 • Caption ringkas, sekitar lima hashtag.";}else if(name!=="home"&&name!=="archive"){const names={affiliate:"Input Produk Affiliate",verify:"Verifikasi Produk",promo:"Konsep Promosi",package:"Paket Produksi",approval:"Persetujuan Hasil",repair:"Prompt Repair",export:"Unduhan & Ekspor"};$("simpleTitle").textContent=names[name]||"Studio";$("simpleText").textContent="Bagian ini masih dalam tahap pengembangan. Fitur akan diaktifkan bertahap."}}
+function openCreate(){showModal("Buat Konten",`<p class="muted">Pilih kategori. Kosongkan judul untuk ide baru saat integrasi AI tersedia.</p><label>Kategori</label><select id="newCat">${cats.map(c=>`<option>${c[1]}</option>`).join("")}</select><label>Judul konten (opsional)</label><input id="newTitle" placeholder="Tulis judul atau biarkan kosong"><div class="note">Hook wajib pada detik 1–3. Prompt maksimal 900 karakter per adegan.</div><button class="primary" id="generateDemo">GENERATE</button>`);$("generateDemo").onclick=()=>alert("Ini masih kerangka tampilan. Fitur AI belum dihubungkan.") ;}
+function renderArchive(){let q=($("searchArchive").value||"").toLowerCase();let items=read().filter(x=>(x.title+" "+x.category+" "+(x.notes||"")).toLowerCase().includes(q));$("archiveList").innerHTML=items.length?items.map(x=>`<div class="record"><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.category)} • ${new Date(x.date).toLocaleString("id-ID")}</small><p>${escapeHtml(x.notes||"")}</p><button data-view="${x.id}">Lihat</button><button class="danger" data-delete="${x.id}">Hapus</button></div>`).join(""):'<div class="note">Belum ada arsip. Tekan “Tambah Arsip” untuk menguji penyimpanan di perangkat ini.</div>';}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addArchive(){showModal("Tambah Arsip",`<p class="muted">Masukkan catatan konten untuk menguji penyimpanan lokal.</p><label>Kategori</label><select id="arcCat">${cats.map(c=>`<option>${c[1]}</option>`).join("")}</select><label>Judul konten atau produk</label><input id="arcTitle" placeholder="Contoh: Ide cerita Rudy"><label>Catatan (opsional)</label><textarea id="arcNotes" rows="3" placeholder="Catatan singkat..."></textarea><button class="primary" id="saveArc">SIMPAN KE ARSIP</button>`);$("saveArc").onclick=()=>{let title=$("arcTitle").value.trim();if(!title){alert("Judul perlu diisi.");return;}let a=read();a.unshift({id:Date.now().toString(),category:$("arcCat").value,title,notes:$("arcNotes").value.trim(),date:new Date().toISOString()});write(a);closeModal();renderArchive();alert("Arsip tersimpan di browser perangkat ini.");};}
+$("categories").innerHTML=cats.map(c=>`<button class="cat" data-cat="${c[1]}">${c[0]}<div>${c[1]}</div><small>Pilih kategori</small></button>`).join("");
+document.addEventListener("click",e=>{let p=e.target.closest("[data-page]");if(p)page(p.dataset.page);let c=e.target.closest("[data-cat]");if(c){selectedCategory=c.dataset.cat;openCreate();$("newCat").value=selectedCategory;}let d=e.target.closest("[data-delete]");if(d&&confirm("Hapus arsip ini?")){write(read().filter(x=>x.id!==d.dataset.delete));renderArchive();}let v=e.target.closest("[data-view]");if(v){let x=read().find(a=>a.id===v.dataset.view);if(x)showModal("Detail Arsip",`<p><b>${escapeHtml(x.title)}</b></p><p>${escapeHtml(x.category)}</p><p>${escapeHtml(x.notes||"Tidak ada catatan.")}</p><small>${new Date(x.date).toLocaleString("id-ID")}</small>`);}});
+$("startBtn").onclick=openCreate;$("closeModal").onclick=closeModal;$("addArchiveBtn").onclick=addArchive;$("searchArchive").addEventListener("input",renderArchive);
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

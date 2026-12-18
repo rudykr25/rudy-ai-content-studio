@@ -1,25 +1,42 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171923"><meta name="description" content="RUDY AI CONTENT STUDIO">
-<link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121b">
 <title>RUDY AI CONTENT STUDIO</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar"><div class="brand-mark">R</div><div><strong>RUDY AI CONTENT STUDIO</strong><small>AI Content Production Workspace</small></div><span class="status">V1.1</span></header>
-<main>
-<section class="hero"><p class="eyebrow">SELAMAT DATANG</p><h1>Kreativitas<br>Tanpa Batas.</h1><p>Satu studio untuk enam kategori konten AI.</p><button class="primary" type="button" data-open="create">＋ MULAI BUAT KONTEN</button></section>
-<section class="section"><div class="section-heading"><h2>Enam Kategori Resmi</h2><span>01 / 06</span></div><div class="category-grid" id="categories"></div></section>
-<section class="section"><div class="section-heading"><h2>Menu Studio</h2><span>NAVIGASI</span></div><div class="menu-grid" id="menu"></div></section>
-<p class="notice">Versi kerangka: navigasi dan formulir tampilan tersedia. Fitur AI, unggah, database, dan ekspor belum aktif.</p>
+<header class="top"><div class="logo">R</div><div><b>RUDY AI CONTENT STUDIO</b><small>AI Content Production Workspace</small></div><span class="version">V1.2</span></header>
+<main id="app">
+<section id="homePage">
+  <div class="hero"><small>SELAMAT DATANG</small><h1>Kreativitas<br>Tanpa Batas.</h1><p>Satu studio untuk enam kategori konten AI.</p><button id="startBtn" class="primary">＋ MULAI BUAT KONTEN</button></div>
+  <h2>Enam Kategori Resmi</h2><div class="categories" id="categories"></div>
+  <h2>Menu Studio</h2><div class="menu">
+    <button data-page="create">✦<span>Buat Konten</span></button>
+    <button data-page="affiliate">＋<span>Input Produk Affiliate</span></button>
+    <button data-page="verify">⌕<span>Verifikasi Produk</span></button>
+    <button data-page="promo">▣<span>Konsep Promosi</span></button>
+    <button data-page="package">▤<span>Paket Produksi</span></button>
+    <button data-page="approval">✓<span>Persetujuan Hasil</span></button>
+    <button data-page="archive">▦<span>Arsip Konten</span></button>
+    <button data-page="repair">⚒<span>Prompt Repair</span></button>
+    <button data-page="export">⇧<span>Unduhan & Ekspor</span></button>
+    <button data-page="settings">⚙<span>Pengaturan Studio</span></button>
+  </div>
+</section>
+<section id="archivePage" class="page hidden">
+  <button class="back" data-page="home">← Beranda</button><h1>Arsip Konten</h1>
+  <p class="muted">Arsip disimpan di browser perangkat ini.</p>
+  <input id="searchArchive" placeholder="Cari judul atau produk">
+  <div id="archiveList"></div>
+  <button id="addArchiveBtn" class="primary">＋ Tambah Arsip</button>
+</section>
+<section id="simplePage" class="page hidden"><button class="back" data-page="home">← Beranda</button><h1 id="simpleTitle"></h1><p class="muted" id="simpleText"></p></section>
 </main>
-<nav class="bottom-nav"><button type="button" data-home>⌂<small>Beranda</small></button><button type="button" data-open="create">✦<small>Buat</small></button><button type="button" data-open="archive">▣<small>Arsip</small></button><button type="button" data-open="settings">⚙<small>Setelan</small></button></nav>
-<div class="modal" id="screen" hidden aria-hidden="true">
- <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="screen-title">
-  <button class="close" id="close" type="button" aria-label="Tutup">✕ TUTUP</button>
-  <p class="eyebrow">RUDY AI CONTENT STUDIO</p><h2 id="screen-title">Buat Konten</h2><div id="screen-body"></div>
- </section>
-</div>
-<script src="./app.js" defer></script>
+<nav class="bottom"><button data-page="home">⌂<span>Beranda</span></button><button data-page="create">✦<span>Buat</span></button><button data-page="archive">▣<span>Arsip</span></button><button data-page="settings">⚙<span>Setelan</span></button></nav>
+<div id="modal" class="overlay hidden"><div class="sheet"><button id="closeModal" class="close">× TUTUP</button><small class="pink">RUDY AI CONTENT STUDIO</small><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
 </body></html>
